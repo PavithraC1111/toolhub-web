@@ -1,26 +1,46 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --quickqr-bg: #121212;
+  --quickqr-card: #1e1e1e;
+  --quickqr-primary: #bb86fc;
+  --quickqr-primary-soft: #cb9eff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --color-quickqr-bg: var(--quickqr-bg);
+  --color-quickqr-card: var(--quickqr-card);
+  --color-quickqr-primary: var(--quickqr-primary);
+  --color-quickqr-primary-soft: var(--quickqr-primary-soft);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top, rgb(187 134 252 / 0.12), transparent 32%),
+    linear-gradient(180deg, #161616 0%, #121212 32%, #121212 100%);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.prose p {
+  line-height: 1.8;
 }
